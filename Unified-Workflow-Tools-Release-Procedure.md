@@ -43,4 +43,4 @@ Read the Docs will build and publish documentation for the new release due to ha
 - In general, code under `src/` should not change, though test updates may sometimes be appropriate.
 - After making the needed updates, in a base conda environment with the `condev` package installed (i.e. not in a development shell), run `make meta`, which will update `recipe/meta.json` based on the updated `info.json` and `meta.yaml`.
 - Merge the PR.
-- CI will build and publish a package with the new build number.
+- Execute (only) the "Run the _Release_ CI workflow" step from the [main release procedure](https://github.com/ufs-community/uw-team/wiki/Unified-Workflow-Tools-Release-Procedure#for-software-releases-which-may-include-documentation-updates). Do **not** proceed to the  GitHub release step.
