@@ -35,6 +35,7 @@ Read the Docs will build and publish documentation for the new release due to ha
 - The `src/` directories must not change, and `recipe/` should only change in conjunction with a build update (see procedure immediately below).
 - Merge the PR.
 - Read the Docs will be notified of commits to monitored branches and will rebuild and publish the updated docs under the existing version.
+- Update the out-of-date tag (see procedure below).
 
 ## For build updates to existing releases:
 
@@ -44,3 +45,14 @@ Read the Docs will build and publish documentation for the new release due to ha
 - After making the needed updates, in a base conda environment with the `condev` package installed (i.e. not in a development shell), run `make meta`, which will update `recipe/meta.json` based on the updated `info.json` and `meta.yaml`.
 - Merge the PR.
 - Execute (only) the "Run the _Release_ CI workflow" step from the [main release procedure](https://github.com/ufs-community/uw-team/wiki/Unified-Workflow-Tools-Release-Procedure#for-software-releases-which-may-include-documentation-updates). Do **not** proceed to the  GitHub release step.
+- Update the out-of-date tag (see procedure below).
+
+## Update an out-of-date tag after a documentation-only or build update
+
+In a fresh or up-to-date clone of the main repo (not a fork):
+
+- Check out the branch: `git checkout <major>.<minor>.<patch>`.
+- Confirm that the `v<major>.<minor>.<patch>` tag points to a non-`HEAD` commit in the output of `git log`.
+- Update the tag locally: `git tag v<major>.<minor>.<patch> --force`.
+- Confirm that the `v<major>.<minor>.<patch>` tag now points to  the `HEAD` commit in the output of `git log`.
+- Push the tag: `git push origin tag v<major>.<minor>.<patch> --force`.
