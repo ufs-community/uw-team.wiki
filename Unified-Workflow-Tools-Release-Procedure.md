@@ -1,9 +1,11 @@
 ## For software releases, which may include documentation updates:
 
 1. Create a release branch named for the new `<major>.<minor>.<patch>` version (e.g. `2.1.0`) in the `ufs-community/uwtools` repository. Create the branch directly from `main` for major- or minor-version releases, or from a previous release branch for bug-fix releases (e.g. bug-fix release branch `2.1.1` created from previous release branch `2.1.0`). This step must be performed by a repo admin, as creation of new branches is restricted.
-2. Target the new release branch with a PR from a fork. Update the `info.json` resource file, setting `version` to the new version and `buildnum` to `0` . Then, in a base conda environment with the `condev` package installed (i.e. not in a development shell), run `make meta`, which will update `recipe/meta.json` based on the updated `recipe/meta.yaml` and `info.json`. Add any other necessary updates (e.g. bug fixes) to the PR, including changes [cherry picked](https://git-scm.com/docs/git-cherry-pick) or otherwise selectively applied from other branches.
-     1. For updates to old releases, consider whether anything under `.github` needs to be updated. This should be uncommon: If the package built in CI previously it should do so again. But certain changes to the repository configuration (e.g. names of repository secrets used in CI workflows) might necessitate changes under `.github`.
-     2. As a meta-procedure, consider whether similar changes should be applied to other releases. For example, it may be appropriate to accompany a `2.1.0` -> `2.1.1` bug-fix release with a `2.2.0` -> `2.2.1` release fixing the same bug for the `2.2.x` series.)
+2. Target the new release branch with a PR from a fork.
+     1. Follow the _Update the version or build number_ procedure, below, as required for the release.
+     2. Add any other necessary updates (e.g. bug fixes) to the PR, including changes [cherry picked](https://git-scm.com/docs/git-cherry-pick) or otherwise selectively applied from other branches.
+     3. For updates to old releases, consider whether anything under `.github` needs to be updated. This should be uncommon: If the package built in CI previously it should do so again. But certain changes to the repository configuration (e.g. names of repository secrets used in CI workflows) might necessitate changes under `.github`.
+     4. As a meta-procedure, consider whether similar changes should be applied to other releases. For example, it may be appropriate to accompany a `2.1.0` -> `2.1.1` bug-fix release with a `2.2.0` -> `2.2.1` release fixing the same bug for the `2.2.x` series.)
 3. Merge the PR to the new release branch.
 4. Run the _Release_ CI workflow against the new release branch via the GitHub web interface:
      1. On the _Actions_ page, click **Release** under _All workflows_ in the left pane.
@@ -22,7 +24,7 @@
           3. Retain the `Full Changelog` section as generated.
      8. Ensure that _Set as the latest release_ is selected if this is the very latest `uwtools` version (vs, say, a bug-fix release for an older version).
      9. Click the green **Publish release** button.
-6. On `main`, and as appropriate, follow the version-update procedure above to keep `recipe/meta.{json,yaml}` current with the mainline release version number.
+6. On `main`, follow the _Update the version or build number_, below, to set the version number for the **next expected** `major.minor.0` release.
 
 Read the Docs will build and publish documentation for the new release due to having been notified about it by a webhook on the GitHub repository. As an RtD admin, visit [the versions page](https://readthedocs.org/projects/uwtools/versions/) and
 
@@ -56,3 +58,7 @@ In a fresh or up-to-date clone of the main repo (not a fork):
 - Update the tag locally: `git tag v<major>.<minor>.<patch> --force`.
 - Confirm that the `v<major>.<minor>.<patch>` tag now points to  the `HEAD` commit in the output of `git log`.
 - Push the tag: `git push origin tag v<major>.<minor>.<patch> --force`.
+
+## Update the version or build number
+
+Update the `info.json` resource file, setting `version` to the required version and `buildnum` to `0`. Then, in a base conda environment with the `condev` package installed (i.e. not in a development shell), run `make meta`, which will update `recipe/meta.json` based on the updated `recipe/meta.yaml` and `info.json`.
