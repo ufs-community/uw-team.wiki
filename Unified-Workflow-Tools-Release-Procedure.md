@@ -2,10 +2,10 @@
 
 1. Create a release branch named for the new `<major>.<minor>.<patch>` version (e.g. `2.1.0`) in the `ufs-community/uwtools` repository. Create the branch directly from `main` for major- or minor-version releases, or from a previous release branch for bug-fix releases (e.g. bug-fix release branch `2.1.1` created from previous release branch `2.1.0`). This step must be performed by a repo admin, as creation of new branches is restricted.
 2. If the newly created branch is correct for release as-is, skip to the next step. Otherwise, target it with a PR from a fork and perform any of the following tasks that are appropriate:
-     1. Follow the _Update the version or build number_ procedure, below, as required for the release.
-     2. Add any other necessary updates (e.g. bug fixes) to the PR, including changes [cherry picked](https://git-scm.com/docs/git-cherry-pick) or otherwise selectively applied from other branches.
-     3. For updates to old releases, consider whether anything under `.github` needs to be updated. This should be uncommon: If the package built in CI previously it should do so again. But certain changes to the repository configuration (e.g. names of repository secrets used in CI workflows) might necessitate changes under `.github`.
-     4. As a meta-procedure, consider whether similar changes should be applied to other releases. For example, it may be appropriate to accompany a `2.1.0` -> `2.1.1` bug-fix release with a `2.2.0` -> `2.2.1` release fixing the same bug for the `2.2.x` series.)
+     1. Update the version of build number, follow the _Update the version or build number_ procedure, below.
+     2. Apply any required updates (e.g. bug fixes). This might include [cherry picking](https://git-scm.com/docs/git-cherry-pick) or otherwise selectively applying diffs from other branches.
+     3. For updates to old releases, consider whether CI logic under `.github` needs to be updated. This should be uncommon: If the package built in CI previously it should do so again. But certain changes to the repository configuration (e.g. names of repository secrets used in CI workflows) might require updates.
+     4. As a meta-procedure, consider whether similar bug fixes etc. should be applied to other releases. For example, it may be appropriate to accompany a `2.1.0` -> `2.1.1` bug-fix release with a `2.2.0` -> `2.2.1` release fixing the same bug for the `2.2.x` series.
 3. Merge the PR to the new release branch.
 4. Run the _Release_ CI workflow against the new release branch via the GitHub web interface:
      1. On the _Actions_ page, click **Release** under _All workflows_ in the left pane.
