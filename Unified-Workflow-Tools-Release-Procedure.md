@@ -1,7 +1,7 @@
 ## For software releases, which may include documentation updates:
 
 1. Create a release branch named for the new `<major>.<minor>.<patch>` version (e.g. `2.1.0`) in the `ufs-community/uwtools` repository. Create the branch directly from `main` for major- or minor-version releases, or from a previous release branch for bug-fix releases (e.g. bug-fix release branch `2.1.1` created from previous release branch `2.1.0`). This step must be performed by a repo admin, as creation of new branches is restricted.
-2. If the newly created branch is correct for release as-is, skip to the next step. Otherwise, target it with a PR from a fork and perform any of the following tasks that are appropriate:
+2. If the newly created branch is correct for release as-is, skip to step 4. Otherwise, target it with a PR from a fork and perform any of the following tasks that are appropriate:
      1. Update the version of build number, follow the _Update the version or build number_ procedure, below.
      2. Apply any required updates (e.g. bug fixes). This might include [cherry picking](https://git-scm.com/docs/git-cherry-pick) or otherwise selectively applying diffs from other branches.
      3. For updates to old releases, consider whether CI logic under `.github` needs to be updated. This should be uncommon: If the package built in CI previously it should do so again. But certain changes to the repository configuration (e.g. names of repository secrets used in CI workflows) might require updates.
