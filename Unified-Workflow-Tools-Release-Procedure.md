@@ -28,8 +28,8 @@
 
 Read the Docs will build and publish documentation for the new release due to having been notified about it by a webhook on the GitHub repository. As an RtD admin, visit [the versions page](https://readthedocs.org/projects/uwtools/versions/) and
 
-1. Edit any `<major>.<minor>.<patch>` versions (corresponding to git branches, which may receive future documentation updates) for which documentation should be displayed in the RtD fly-out menu to **enable** _Active_ and **disable** _Hidden_.
-2. Edit any `v<major>.<minor>.<patch>` versions (corresponding to git tags, which should be static over time) to **disable** _Active_ and **enable** _Hidden_.
+1. Click _+ Add version_, enter the new release's `<major>.<minor>.<patch>` branch name in the search box, click the branch name (not the `v`-prefixed tag) when it appears, **enable** _Active_ and **disable** _Hidden_, then click _Update version_.
+2. From the main _Versions_ page, if any `v`-prefixed tags appear in the list, click its `...` menu, select _Configure version_, **disable** _Active_, **enable** _Hidden_, then click _Update version_.
 
 ## For documentation-only updates to existing releases:
 
