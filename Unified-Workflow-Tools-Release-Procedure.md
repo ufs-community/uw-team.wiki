@@ -15,7 +15,7 @@
      1. Click **Releases**, then **Draft a new release**.
      2. Set **Target** to the new release branch.
      3. Click **Choose a tag**, then enter the version number with a "v" prefix, e.g. `v2.1.0` for version `2.1.0`. This ensures that the tag name is distinct from the release branch name. Click **+** below the text-entry field to create the new tag when the release is published.
-     4. Set the _Previous tag_ appropriately.
+     4. Set the _Previous tag_ appropriately. For major- or minor-version updates, the previous release is the latest minor release. For patch-version updates, the previous release is the latest patch release.
      5. Enter the _Release title_ to match the tag (e.g. `v2.1.0`).
      6. Click **Generate release notes** to pre-populate the release-description text box.
      7. Edit the pre-populated notes.
