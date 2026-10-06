@@ -10,7 +10,7 @@
 4. Run the _Release_ CI workflow against the new release branch via the GitHub web interface:
      1. On the _Actions_ page, click **Release** under _All workflows_ in the left pane.
      2. Click the **Run workflow** pull-down, select the new release branch, then click the green **Run workflow** button.
-     3. Wait for the workflow to complete, then confirm publication of the new package on [anaconda.org](https://anaconda.org/ufs-community/uwtools/files) and [PyPI](https://pypi.org/project/unified-workflow-tools/).
+     3. Wait for the workflow to complete, then confirm publication of the new package on [conda-forge](https://anaconda.org/ufs-community/uwtools/files) and [PyPI](https://pypi.org/project/unified-workflow-tools/).
 5. Create a GitHub release for the new version via the GitHub web interface:
      1. Click **Releases**, then **Draft a new release**.
      2. Set **Target** to the new release branch.
